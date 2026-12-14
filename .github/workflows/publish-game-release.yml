@@ -1,0 +1,46 @@
+name: Propose BWIN999 game release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  validate-register:
+    runs-on: ubuntu-latest
+    environment: game-release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate exactly one game ZIP asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/game-release
+          gh release download "${GITHUB_REF_NAME}" --pattern 'game-bundle-*.zip' --dir /tmp/game-release
+          test "$(find /tmp/game-release -maxdepth 1 -name '*.zip' | wc -l)" -eq 1
+          python3 scripts/validate_game_release.py "$(find /tmp/game-release -maxdepth 1 -name '*.zip' | head -1)" /tmp/game-release/extracted > /tmp/validated-game.json
+      - name: Create reviewed registry change
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          ASSET_NAME="$(find /tmp/game-release -maxdepth 1 -name '*.zip' -printf '%f' | head -1)"
+          export ASSET_NAME
+          python3 scripts/register_release_in_registry.py
+          BRANCH="game-release-registry-${GITHUB_RUN_ID}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$BRANCH"
+          git add game-releases.json
+          git commit -m "Propose game release ${RELEASE_TAG}"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Review game release ${RELEASE_TAG}" \
+            --body "Automated release registration proposal. Review manifest, SHA-256, entrypoint and game package source before merging. Merging to main triggers the protected single-Worker deployment workflow."

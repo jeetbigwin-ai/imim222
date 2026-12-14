@@ -1,0 +1,22 @@
+name = "chanad-worker"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+
+[assets]
+directory = "../apps/web/dist"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "chanad-production"
+database_id = "REPLACE_WITH_NEW_CHANAD_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["0 17 * * *", "* * * * *"]
+
+[vars]
+APP_ENV = "production"
+TIMEZONE_OFFSET = "+07:00"
+ENABLE_REAL_PAYMENTS = "true"
+ENABLE_REAL_GAME_SETTLEMENT = "true"

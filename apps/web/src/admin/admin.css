@@ -1,0 +1,72 @@
+.adm { --bg:#f2f7f4; --panel:#ffffff; --panel2:#edf4f0; --line:#d9e7df; --txt:#173a36; --mut:#69827b; --pri:#b99558; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+  min-height:100dvh; background:var(--bg); color:var(--txt); font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; display:flex; }
+.adm * { box-sizing:border-box; }
+.adm-side { width:220px; flex:none; background:var(--panel); border-right:1px solid var(--line); padding:14px 10px; position:sticky; top:0; height:100dvh; overflow:auto; }
+.adm-brand { font-weight:900; font-size:17px; color:var(--pri); padding:6px 10px 14px; letter-spacing:1px; }
+.adm-nav button { display:flex; width:100%; align-items:center; gap:9px; padding:10px 12px; margin-bottom:3px; background:transparent; border:0; color:var(--mut); border-radius:9px; cursor:pointer; font-size:14px; text-align:left; }
+.adm-nav button:hover { background:var(--panel2); color:var(--txt); } .adm-nav button.on { background:rgba(185,149,88,.14); color:var(--pri); font-weight:700; }
+.adm-nav .badge { margin-left:auto; background:var(--bad); color:#fff; font-size:11px; border-radius:99px; padding:0 7px; }
+.adm-main { flex:1; min-width:0; padding:20px 24px 60px; }
+.adm-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; gap:10px; flex-wrap:wrap; }
+.adm-h1 { font-size:20px; font-weight:800; margin:0; }
+.adm-card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+.adm-card h3 { margin:0 0 12px; font-size:15px; }
+.adm-grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); margin-bottom:16px; }
+.adm-stat { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; } .adm-stat .k { color:var(--mut); font-size:12px; } .adm-stat .v { font-size:24px; font-weight:800; margin-top:4px; } .adm-stat .s { font-size:12px; color:var(--mut); }
+.adm-btn { background:var(--panel2); color:var(--txt); border:1px solid var(--line); padding:7px 14px; border-radius:8px; cursor:pointer; font-size:13px; }
+.adm-btn:hover { border-color:var(--pri); } .adm-btn.pri { background:var(--pri); color:#1a1405; border-color:var(--pri); font-weight:700; } .adm-btn.bad { background:rgba(239,68,68,.14); color:#fca5a5; border-color:rgba(239,68,68,.4); } .adm-btn.ok { background:rgba(34,197,94,.14); color:#86efac; border-color:rgba(34,197,94,.4); }
+.adm-btn:disabled { opacity:.45; cursor:not-allowed; }
+.adm-in, .adm-sel, .adm-ta { background:var(--bg); border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:8px 10px; font-size:13px; width:100%; }
+.adm-in:focus, .adm-sel:focus, .adm-ta:focus { outline:none; border-color:var(--pri); }
+.adm-row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:10px; } .adm-row > label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--mut); flex:1; min-width:130px; }
+.adm-tbl { width:100%; border-collapse:collapse; font-size:13px; } .adm-tbl th { text-align:left; color:var(--mut); font-weight:600; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; } .adm-tbl td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:middle; } .adm-tbl tr:hover td { background:rgba(27,74,64,.035); }
+.adm-scroll { overflow-x:auto; }
+.adm-tag { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; background:var(--panel2); border:1px solid var(--line); } .adm-tag.ok{ color:#86efac; border-color:rgba(34,197,94,.5);} .adm-tag.bad{ color:#fca5a5; border-color:rgba(239,68,68,.5);} .adm-tag.warn{ color:#fcd34d; border-color:rgba(245,158,11,.5);}
+.adm-toast { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:999; padding:10px 18px; border-radius:10px; font-weight:600; box-shadow:0 8px 30px rgba(0,0,0,.5); } .adm-toast.ok{ background:#14532d; color:#bbf7d0;} .adm-toast.err{ background:#7f1d1d; color:#fecaca;}
+.adm-drawer { position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.6); display:flex; justify-content:flex-end; } .adm-drawer > div { width:min(720px,100%); background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:20px; }
+.adm-login { margin:auto; width:min(380px,92vw); background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:28px; }
+.adm-bars { display:flex; align-items:flex-end; gap:10px; height:120px; margin-top:6px; } .adm-bars div { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; height:100%; font-size:11px; color:var(--mut); } .adm-bars i { display:block; width:100%; background:linear-gradient(180deg,var(--pri),#8a6a12); border-radius:5px 5px 0 0; min-height:2px; }
+.adm-pct { font-variant-numeric:tabular-nums; color:var(--mut); font-size:12px; }
+@media (max-width:860px){ .adm{ flex-direction:column;} .adm-side{ width:100%; height:auto; position:static; display:flex; overflow-x:auto; padding:8px; } .adm-brand{ display:none;} .adm-nav{ display:flex; gap:4px;} .adm-nav button{ white-space:nowrap; width:auto; margin:0;} .adm-main{ padding:14px; } }
+/* CHANAD mobile-first operations console: touch-sized controls and compact section switcher. */
+.adm-mobile-nav{display:none;min-width:0;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font-size:14px;}
+.adm button,.adm input,.adm select,.adm textarea{touch-action:manipulation;}
+@media (max-width:860px){
+  .adm{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);}
+  .adm-side{display:none;}
+  .adm-main{width:100%;min-width:0;padding:12px 10px calc(28px + env(safe-area-inset-bottom));}
+  .adm-top{position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 10px;margin:-4px 0 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,46%);gap:8px;align-items:center;}
+  .adm-h1{font-size:17px;line-height:1.25;}
+  .adm-mobile-nav{display:block;width:100%;min-height:42px;}
+  .adm-top>div:last-child{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr;}
+  .adm-btn{min-height:42px;padding:9px 12px;font-size:13px;}
+  .adm-card{padding:12px;border-radius:12px;margin-bottom:12px;}
+  .adm-card h3{font-size:14px;}
+  .adm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+  .adm-stat{padding:10px;min-width:0;}
+  .adm-stat .v{font-size:20px;overflow-wrap:anywhere;}
+  .adm-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:10px;}
+  .adm-row>label{min-width:0;width:100%;}
+  .adm-in,.adm-sel,.adm-ta{min-height:42px;font-size:16px;padding:10px 11px;}
+  .adm-tbl{font-size:12px;min-width:680px;}
+  .adm-tbl th,.adm-tbl td{padding:10px 8px;}
+  .adm-scroll{max-width:calc(100vw - 46px);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;}
+  .adm-login{width:min(440px,calc(100vw - 28px));padding:22px 18px;}
+  .adm-drawer>div{width:100%;border:0;padding:16px;}
+}
+@media (max-width:420px){
+  .adm-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .adm-main{padding-left:8px;padding-right:8px;}
+  .adm-scroll{max-width:calc(100vw - 40px);}
+}
+
+/* resort theme (admin) */
+.adm{--bg:#eaf5f1;--panel:#fffaf0;--panel2:#e3f2ed;--line:#cfe5dd;--txt:#12383d;--mut:#5f8087;--pri:#0e7c86;}
+.adm-side{background:linear-gradient(180deg,#0a3d47,#0e7c86);border-right:0;}
+.adm-brand{color:#ffe6a6;} .adm-nav button{color:#cfeee7;} .adm-nav button:hover{background:rgba(255,255,255,.12);color:#fff;} .adm-nav button.on{background:rgba(255,250,240,.2);color:#fff;}
+.adm-btn.pri{background:linear-gradient(180deg,#ffb36b,#ee7b5f);color:#fff;border-color:transparent;}
+.adm-btn.bad{color:#b42318;} .adm-btn.ok{color:#15803d;} .adm-tag.ok{color:#15803d;} .adm-tag.bad{color:#b42318;} .adm-tag.warn{color:#a16207;}
+.adm-card,.adm-stat{border-radius:16px;box-shadow:0 6px 18px rgba(10,61,71,.07);}
+.adm-login{background:linear-gradient(170deg,#fffaf0,#d7efe8);border-radius:24px;box-shadow:0 20px 44px rgba(10,61,71,.2);}
+.adm-bars i{background:linear-gradient(180deg,#3fb7a8,#0e7c86);}
+@media (max-width:860px){.adm-side{background:#0e7c86;}}

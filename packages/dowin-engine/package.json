@@ -1,0 +1,10 @@
+{
+  "name": "@chanad/dowin-engine",
+  "version": "1.5.2",
+  "private": true,
+  "type": "module",
+  "exports": "./src/engine.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

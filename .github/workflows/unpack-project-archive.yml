@@ -1,0 +1,73 @@
+name: Propose BWIN999 source archive import (iPhone bootstrap)
+on:
+  workflow_dispatch:
+    inputs:
+      archive_name:
+        description: ZIP filename already uploaded to the repository root
+        required: true
+        default: BWIN999_平台完整工程文件.zip
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    environment: source-import
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Safely unpack application files without replacing workflows
+        env:
+          ARCHIVE_NAME: ${{ inputs.archive_name }}
+        run: |
+          python3 - <<'PY'
+          import os, zipfile, shutil
+          from pathlib import Path, PurePosixPath
+          zpath=Path(os.environ['ARCHIVE_NAME'])
+          if not zpath.is_file(): raise SystemExit('Archive not found in repository root')
+          with zipfile.ZipFile(zpath) as z:
+              for info in z.infolist():
+                  p=PurePosixPath(info.filename.replace('\\','/'))
+                  if p.is_absolute() or '..' in p.parts: raise SystemExit('Unsafe path in archive: '+info.filename)
+              z.extractall('/tmp/bwin-unpack')
+          roots=list(Path('/tmp/bwin-unpack').glob('*/'))
+          if len(roots)!=1: raise SystemExit('Expected exactly one project root folder')
+          root=roots[0]
+          for item in root.iterdir():
+              target=Path.cwd()/item.name
+              if item.name == '.git': continue
+              if item.name == '.github':
+                  for source in item.rglob('*'):
+                      if source.is_dir(): continue
+                      rel=source.relative_to(item)
+                      if rel.as_posix() == 'workflows/unpack-project-archive.yml': continue
+                      destination=Path.cwd()/'.github'/rel
+                      destination.parent.mkdir(parents=True,exist_ok=True)
+                      shutil.copy2(source,destination)
+                  continue
+              if item.name == 'game-releases.json' and target.exists(): continue
+              if target.exists():
+                  if target.is_dir(): shutil.rmtree(target)
+                  else: target.unlink()
+              shutil.move(str(item),str(target))
+          zpath.unlink()
+          PY
+      - name: Create reviewed source import pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          BRANCH="source-import-${GITHUB_RUN_ID}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m 'Propose BWIN999 source archive import'
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title 'Review BWIN999 source archive import' \
+            --body 'Review the source diff. Existing .github workflows and game-releases.json are preserved. Merge only after checking the changed files.'

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#12040a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ซุปเปอร์บูล | DOWIN GAMING</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld-rays" aria-hidden="true"></div>
+  <div class="ld-glow" aria-hidden="true"></div>
+  <div class="ld-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ld-medal" aria-hidden="true">
+    <svg viewBox="0 0 120 120" class="ld-ring"><circle cx="60" cy="60" r="56" fill="none" stroke="url(#ldg)" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7c4"/><stop offset=".5" stop-color="#f6c343"/><stop offset="1" stop-color="#a86a00"/></linearGradient></defs></svg>
+    <svg viewBox="0 0 120 120" class="ld-bull"><defs><linearGradient id="ldb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c4"/><stop offset=".55" stop-color="#f6c343"/><stop offset="1" stop-color="#b87400"/></linearGradient></defs>
+      <path fill="url(#ldb)" d="M60 100c-14 0-22-9-24-20-1-6 1-11 4-15-9 1-19-4-24-14-4-8-2-17 4-23 0 8 4 14 11 17 4 2 9 2 12 1 3-9 9-14 17-14s14 5 17 14c3 1 8 1 12-1 7-3 11-9 11-17 6 6 8 15 4 23-5 10-15 15-24 14 3 4 5 9 4 15-2 11-10 20-24 20z"/>
+      <ellipse cx="60" cy="84" rx="13" ry="9" fill="#5a0a18"/><circle cx="53" cy="84" r="2.6" fill="#f6c343"/><circle cx="67" cy="84" r="2.6" fill="#f6c343"/>
+      <path fill="#5a0a18" d="M45 62c4 3 8 3 11 0-1 4-5 6-11 0zM75 62c-4 3-8 3-11 0 1 4 5 6 11 0z"/></svg>
+  </div>
+  <div class="ld-brand" aria-label="DOWIN GAMING">
+    <div class="ld-l1"><span>D</span><span>O</span><span>W</span><span>I</span><span>N</span></div>
+    <div class="ld-l2"><b></b><div><span>G</span><span>A</span><span>M</span><span>I</span><span>N</span><span>G</span></div><b></b></div>
+  </div>
+  <div class="ld-prog"><div class="ld-bar"><i id="ld-fill"></i></div><div class="ld-pct"><span id="ld-pct">0</span>%</div></div>
+  <p id="ld-text">กำลังโหลดเกม…</p>
+</div>
+
+<main id="game" hidden>
+  <section class="dome">
+    <div class="medal" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2a5a2c" stroke="#e8b84a" stroke-width="2.5"/><path d="M11 13c2 3 5 4 9 4s7-1 9-4c0 7-3 14-9 17-6-3-9-10-9-17z" fill="#f6c343"/></svg></div>
+    <div class="board" id="board">
+      <div class="prow">
+        <div class="pay" data-rule="G3"><span class="ic" data-k="G"></span><span class="ic" data-k="G"></span><span class="ic" data-k="G"></span><b class="x">28x</b></div>
+        <div class="pay" data-rule="Y3"><span class="ic" data-k="Y"></span><span class="ic" data-k="Y"></span><span class="ic" data-k="Y"></span><b class="x">88x</b></div>
+      </div>
+      <div class="prow">
+        <div class="pay any" data-rule="ANY"><span class="a g">ANY</span><span class="a r">ANY</span><span class="a y">ANY</span><b class="x">8x</b></div>
+        <div class="pay" data-rule="R3"><span class="ic" data-k="R"></span><span class="ic" data-k="R"></span><span class="ic" data-k="R"></span><b class="x">58x</b></div>
+      </div>
+    </div>
+    <div class="tab" aria-hidden="true"><i></i></div>
+  </section>
+
+  <section class="cab">
+    <div class="rim">
+      <i class="rv a"></i><i class="rv b"></i><i class="rv c"></i><i class="rv d"></i>
+      <div class="frame" id="frame">
+        <div class="reels" id="reels" role="img" aria-label="วงล้อสามช่องแนวนอน"></div>
+        <div class="payline" aria-hidden="true"></div>
+        <div class="gloss" aria-hidden="true"></div>
+        <div class="amt" id="amt" aria-live="polite"></div>
+        <canvas id="fx" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="plaque" id="plaque"><svg class="wing l" viewBox="0 0 60 40"><path d="M58 20C40 20 34 8 14 6 4 5 2 12 6 16c-8 0-6 10 2 10-4 4 0 10 8 8 12-2 20-14 42-14z" fill="url(#gw)"/></svg><span id="msg">โชคดี!</span><svg class="wing r" viewBox="0 0 60 40"><path d="M58 20C40 20 34 8 14 6 4 5 2 12 6 16c-8 0-6 10 2 10-4 4 0 10 8 8 12-2 20-14 42-14z" fill="url(#gw)"/></svg></div>
+  </section>
+
+  <section class="deck">
+    <div class="coins" aria-hidden="true"></div>
+    <div class="ctrl">
+      <button id="btn-turbo" class="side" aria-pressed="false" aria-label="เทอร์โบ"><svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-6z" fill="currentColor"/></svg></button>
+      <button id="bet-dn" class="round" aria-label="ลดเดิมพัน">−</button>
+      <button id="btn-spin" class="spin" aria-label="หมุน" disabled>
+        <span class="halo"></span><span class="gem"><svg class="arrows" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 46a30 30 0 0 1 50-17"/><path d="M78 54a30 30 0 0 1-50 17"/></g><path d="M74 14v22H52z" fill="#fff"/><path d="M26 86V64h22z" fill="#fff"/></svg><i class="shine"></i></span>
+      </button>
+      <button id="bet-up" class="round" aria-label="เพิ่มเดิมพัน">+</button>
+      <button id="btn-auto" class="side auto" aria-label="หมุนอัตโนมัติ"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 7.5v9l7-4.5z" fill="currentColor"/></svg><em>AI</em></button>
+    </div>
+    <div class="util">
+      <button id="btn-close" aria-label="ออกจากเกม"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="btn-sound" aria-label="เปิดหรือปิดเสียง" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="snd-on" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path id="snd-off" d="M17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden/></svg></button>
+      <button id="btn-hist" aria-label="ประวัติ"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <span class="ver">DOWIN GAMING</span>
+    </div>
+    <div class="info">
+      <div class="cell2"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="12.5" r="1.6" fill="currentColor"/></svg><strong id="balance">฿0.00</strong></div>
+      <div class="cell2 bet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f6b81c" stroke="#8a4f00" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#8a4f00" stroke-width="1.5"/></svg><strong id="bet-val">฿1</strong></div>
+      <div class="cell2"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM5 5H3v2a3 3 0 003 3M19 5h2v2a3 3 0 01-3 3M12 14v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><strong id="win-amt">0.00</strong></div>
+    </div>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#d9a22a"/><stop offset="1" stop-color="#7a4a08"/></linearGradient></defs></svg>
+
+<div id="toast" role="alert" aria-live="assertive" hidden></div>
+
+<div id="modal-hist" class="modal" hidden><div class="sheet">
+  <h2>ประวัติการเล่น</h2>
+  <ul class="hist" id="history"><li class="empty">กำลังโหลด…</li></ul>
+  <button class="gold-btn close-modal">ปิด</button>
+</div></div>
+<div id="modal-auto" class="modal" hidden><div class="sheet">
+  <h2>หมุนอัตโนมัติ</h2>
+  <p class="hint">ระบบจะหยุดเองเมื่อยอดเงินไม่พอหรือเกิดข้อผิดพลาด</p>
+  <div class="auto-grid"><button data-n="10">10 รอบ</button><button data-n="25">25 รอบ</button><button data-n="50">50 รอบ</button><button data-n="100">100 รอบ</button></div>
+  <button class="gold-btn close-modal ghost">ยกเลิก</button>
+</div></div>
+
+<script src="bwin999-game-sdk.js"></script>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "chanad-platform",
+  "private": true,
+  "version": "1.5.2",
+  "workspaces": [
+    "apps/web",
+    "worker",
+    "packages/shared",
+    "packages/game-sdk",
+    "packages/dowin-engine"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "dev:worker": "npm --workspace worker run dev",
+    "deploy:worker": "npm --workspace worker run deploy",
+    "db:migrate:local": "npm --workspace worker run db:migrate:local",
+    "db:migrate:remote": "npm --workspace worker run db:migrate:remote",
+    "typecheck": "tsc --noEmit -p apps/web/tsconfig.json && tsc --noEmit -p worker/tsconfig.json && tsc --noEmit -p packages/shared/tsconfig.json && tsc --noEmit -p packages/game-sdk/tsconfig.json",
+    "test": "node --experimental-strip-types --test tests/unit/*.test.mjs",
+    "test:dowin-engine": "npm --workspace packages/dowin-engine test",
+    "gen:super-bull": "python3 scripts/gen_super_bull_art.py && python3 scripts/build_super_bull_migration.py",
+    "pack:super-bull": "sh scripts/pack-game.sh games/super-bull",
+    "test:integration": "python3 scripts/chanad_release_gate.py && python3 tests/integration/schema_security_checks.py && python3 tests/integration/chanad_feedback_migration_check.py && python3 tests/integration/chanad_v13_migration_check.py && python3 tests/integration/chanad_telegram_auth_check.py && python3 tests/integration/v6_withdrawal_lock_checks.py && python3 tests/integration/game_zip_security_checks.py && python3 tests/integration/deposit_channel_configuration_check.py && python3 tests/integration/thaipay_maintenance_integration_check.py",
+    "verify:source": "npm test && npm run test:dowin-engine && npm run test:integration",
+    "deploy:preflight": "python3 scripts/chanad_deploy_preflight.py"
+  },
+  "devDependencies": {
+    "typescript": "5.6.2",
+    "wrangler": "3.90.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

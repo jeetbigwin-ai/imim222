@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "code": "super-bull",
+  "name": {
+    "th": "ซุปเปอร์บูล"
+  },
+  "version": "2.0.0",
+  "entry": "index.html",
+  "math": "math.json",
+  "loader": "DOWIN GAMING",
+  "releaseReady": true,
+  "releaseStatus": "RELEASE_READY",
+  "categoryCode": "slots",
+  "runtime": "bwin999-host-rpc",
+  "notes": "Super Bull 2.0: 3x1 reels, 4 symbols (green/red/gold/blank), in-page win feedback (no popup), generated 3D art and audio. Server-authoritative line-v1 settlement.",
+  "gameCode": "SUPER_BULL",
+  "entrypoint": "index.html",
+  "schemaVersion": 1,
+  "protocol": "bwin999-game-v1",
+  "providerCode": "DOWIN_GAMING",
+  "multiplier": null,
+  "selfOwned": false,
+  "capabilities": [
+    "balance",
+    "round",
+    "history",
+    "close"
+  ]
+}

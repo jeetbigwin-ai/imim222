@@ -1,0 +1,63 @@
+name: Deploy BWIN999 single Worker
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-lockfile:
+    runs-on: ubuntu-latest
+    outputs:
+      has_lockfile: ${{ steps.check.outputs.has_lockfile }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ -f package-lock.json ]; then echo 'has_lockfile=true' >> $GITHUB_OUTPUT; else echo 'ERROR: package-lock.json missing. Run the lockfile workflow, review and merge its PR before deployment.'; exit 1; fi
+  test-build-deploy:
+    needs: check-lockfile
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: V9 static source preflight
+        run: python3 scripts/chanad_v11_release_gate.py
+      - name: Fetch current game releases into Worker static assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/fetch_current_game_releases.py
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Verify game math and settlement engine
+        run: npm run test:dowin-engine
+      - name: Verify D1 migration and critical schema invariants
+        run: python3 tests/integration/schema_security_checks.py
+      - name: Verify V6 withdrawal lock backfill and concurrency guard
+        run: python3 tests/integration/v6_withdrawal_lock_checks.py
+      - name: Verify game ZIP sandbox and source scanner
+        run: python3 tests/integration/game_zip_security_checks.py
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build web assets
+        run: npm run build:web
+      - name: Apply D1 migrations
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 migrations apply bwin999 --remote --config worker/wrangler.toml
+      - name: Register active game versions in D1
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 execute bwin999 --remote --file scripts/register_game_releases.sql --config worker/wrangler.toml
+      - name: Deploy the single Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --config worker/wrangler.toml

@@ -1,0 +1,67 @@
+{
+  "release": "CHANAD V3 artwork batch 01",
+  "format": "WebP",
+  "art_direction": "premium dark casino fantasy, cinematic 3D illustration, gold lighting, jewel highlights",
+  "assets": [
+    {
+      "path": "games/phoenix.webp",
+      "role": "slot cover / SLOT_01",
+      "width": 408,
+      "height": 408
+    },
+    {
+      "path": "games/treasure-vault.webp",
+      "role": "slot cover / SLOT_02; 3D Lottery cover / 3DL_05",
+      "width": 408,
+      "height": 408
+    },
+    {
+      "path": "games/golden-dragon.webp",
+      "role": "slot cover / SLOT_03; 3D Lottery cover / 3DL_04",
+      "width": 408,
+      "height": 408
+    },
+    {
+      "path": "games/celestial-moon.webp",
+      "role": "slot cover / SLOT_04; 3D Lottery cover / 3DL_03",
+      "width": 408,
+      "height": 408
+    },
+    {
+      "path": "games/fortune-wheel.webp",
+      "role": "slot cover / SLOT_05; 3D Lottery cover / 3DL_02",
+      "width": 408,
+      "height": 408
+    },
+    {
+      "path": "games/prize-orbs.webp",
+      "role": "3D Lottery cover / 3DL_01",
+      "width": 408,
+      "height": 408
+    },
+    {
+      "path": "vip/royal-crown.webp",
+      "role": "VIP hero artwork",
+      "width": 408,
+      "height": 408
+    },
+    {
+      "path": "rewards/reward-scroll.webp",
+      "role": "reward ticket ornamental artwork",
+      "width": 408,
+      "height": 408
+    },
+    {
+      "path": "rewards/premium-safe.webp",
+      "role": "wallet / prize vault artwork",
+      "width": 408,
+      "height": 408
+    }
+  ],
+  "notes": [
+    "Artwork is original generated visual content, not a licensed provider game logo or official game package.",
+    "Artwork does not imply that the related game is published or playable.",
+    "The five visible catalog entries per category remain subject to the existing maintenance and release-state gates.",
+    "Additional per-game, VIP-tier, wallet, activity, empty-state, and micro-interaction assets remain outstanding."
+  ]
+}

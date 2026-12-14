@@ -1,0 +1,7 @@
+{
+  "name": "@chanad/game-sdk",
+  "version": "1.5.2",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}

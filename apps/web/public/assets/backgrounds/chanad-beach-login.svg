@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
+<style>@media(prefers-reduced-motion:reduce){animate,animateTransform{display:none!important}}</style>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8bdcf0"/><stop offset=".55" stop-color="#d5f6f0"/><stop offset="1" stop-color="#fff1d8"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#45c8c6"/><stop offset=".45" stop-color="#168e9b"/><stop offset="1" stop-color="#075d78"/></linearGradient>
+ <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#fff3d7"/><stop offset="1" stop-color="#e9c99a"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#ffe4c9"/><stop offset="1" stop-color="#eaa989"/></linearGradient>
+ <linearGradient id="hair" x2="0" y2="1"><stop stop-color="#594037"/><stop offset="1" stop-color="#251e2a"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1440" height="960" fill="url(#sky)"/>
+<circle cx="1120" cy="170" r="88" fill="#fff7d2" opacity=".9"/><circle cx="1120" cy="170" r="132" fill="#fff5c9" opacity=".25" filter="url(#soft)"/>
+<g fill="#fff" opacity=".66"><ellipse cx="280" cy="175" rx="130" ry="30"/><ellipse cx="350" cy="155" rx="75" ry="34"/><ellipse cx="930" cy="280" rx="110" ry="22"/></g>
+<path d="M0 420Q230 355 440 420T880 408T1440 392V960H0Z" fill="url(#sea)"/>
+<path d="M0 570Q210 500 420 570T840 555T1260 545T1440 560V960H0Z" fill="#0c7e8c" opacity=".52"/>
+<path d="M0 695Q240 620 480 700T960 680T1440 675V960H0Z" fill="url(#sand)"/>
+<g fill="#fff" opacity=".72"><animateTransform attributeName="transform" type="translate" values="0 0; -34 0; 0 0" dur="7s" repeatCount="indefinite"/><path class="foam foam-a" d="M0 520q110-44 220 0t220 0 220 0 220 0 220 0 220 0 220 0v25q-110-24-220 0t-220 0-220 0-220 0-220 0-220 0-220 0z"/><path class="foam foam-b" d="M-30 615q120-35 240 0t240 0 240 0 240 0 240 0 240 0 240 0v20q-120-17-240 0t-240 0-240 0-240 0-240 0-240 0z"/></g>
+<g fill="none" stroke="#dffff8" stroke-width="8" stroke-linecap="round" opacity=".82"><animateTransform attributeName="transform" type="translate" values="0 0;42 0;0 0" dur="5.5s" repeatCount="indefinite"/><path class="wave wave-one" d="M-20 460q120-54 240 0t240 0 240 0 240 0 240 0 240 0 240 0"/><path class="wave wave-two" d="M-20 580q120-40 240 0t240 0 240 0 240 0 240 0 240 0 240 0"/></g>
+<!-- Independent sunlit spray droplets: the water has its own motion, not a floating background. -->
+<g fill="#f4fffb" opacity=".8">
+ <circle cx="690" cy="505" r="4"><animate attributeName="cy" values="505;490;505" dur="2.2s" repeatCount="indefinite"/></circle>
+ <circle cx="742" cy="535" r="3"><animate attributeName="cy" values="535;520;535" dur="1.8s" repeatCount="indefinite"/></circle>
+ <circle cx="1280" cy="500" r="3.5"><animate attributeName="cy" values="500;484;500" dur="2.5s" repeatCount="indefinite"/></circle>
+</g>
+<!-- distant island silhouettes -->
+<path d="M0 435q120-145 260-72 95-118 205 50v80H0zm980-28q130-150 260-65 95-85 200 24v60H980z" fill="#3c9c91" opacity=".45"/>
+<!-- elegant tropical foliage, understated -->
+<g opacity=".58" fill="none" stroke="#287c69" stroke-width="13" stroke-linecap="round"><path d="M120 700Q150 400 80 190"/><path d="M84 230q-100-80-155-20m158 14q-30-115 20-155m-20 155q90-85 150-45m-148 40q-10-90-90-120"/></g>
+<!-- cheerful anime girl, reusable mascot-like game symbol -->
+<g transform="translate(230 420)">
+ <ellipse cx="110" cy="400" rx="116" ry="22" fill="#8b6a4c" opacity=".2"/>
+ <path d="M48 210q-70 105-20 200l45 5 35-120 34 120 55-4q35-110-30-202z" fill="#fff7ed" stroke="#e9b78e" stroke-width="5"/>
+ <path d="M55 215q55 40 120 0l35 110q-80 45-190 0z" fill="#f49c91"/>
+ <path d="M62 170q-30 75-25 120l-30 48q-10 18 10 24l30-35 30-110m90-47q38 62 43 115l31 46q12 18-8 26l-32-33-38-103" fill="url(#skin)" stroke="#d88f79" stroke-width="5"/>
+ <path d="M55 92q-18-75 48-98 85-22 115 52 22 60-10 142l-42 55-105-18-38-85z" fill="url(#hair)"/>
+ <ellipse cx="126" cy="117" rx="78" ry="92" fill="url(#skin)"/>
+ <path d="M50 112q-12-97 78-112 92-10 112 86-42-39-79-52-36 46-111 50z" fill="url(#hair)"/>
+ <path d="M55 98q-18 76 8 115l-25-10q-35-65-4-128m162 9q30 57 8 123l25-25q30-78-19-132" fill="#3a2830"/>
+ <ellipse cx="95" cy="126" rx="9" ry="15" fill="#49353a"><animate attributeName="ry" values="15;2;15" keyTimes="0;.08;.16" dur="4.6s" repeatCount="indefinite"/></ellipse><ellipse cx="157" cy="126" rx="9" ry="15" fill="#49353a"><animate attributeName="ry" values="15;2;15" keyTimes="0;.08;.16" dur="4.6s" repeatCount="indefinite"/></ellipse><circle cx="98" cy="121" r="3.5" fill="#fff"/><circle cx="160" cy="121" r="3.5" fill="#fff"/>
+ <path d="M111 163q20 18 39-1" fill="none" stroke="#b95d64" stroke-width="5" stroke-linecap="round"/><ellipse cx="73" cy="153" rx="17" ry="8" fill="#f28f8d" opacity=".6"/><ellipse cx="179" cy="153" rx="17" ry="8" fill="#f28f8d" opacity=".6"/>
+ <path d="M62 55q-40-20-38-57 38 4 57 30m100 3q32-43 68-26-6 39-48 55" fill="#f5b5a9" stroke="#ffe5ce" stroke-width="5"/>
+ <path d="M89 220q35 25 74 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+</g>
+<!-- surfer boy on a moving board -->
+<g class="surfer" transform="translate(910 350)"><animateTransform attributeName="transform" type="translate" values="910 350;924 346;910 350;896 354;910 350" dur="3.8s" repeatCount="indefinite"/><animateTransform attributeName="transform" additive="sum" type="rotate" values="0 120 230;-2 120 230;1.5 120 230;0 120 230" dur="3.8s" repeatCount="indefinite"/>
+ <path d="M-80 310q150-54 330 2-130 68-330-2" fill="#ffca69" stroke="#fff4d9" stroke-width="8"/>
+ <path d="M70 238q-55-12-94-55l-25-53q-8-18 10-22 18-4 25 16l25 33 67 26z" fill="url(#skin)" stroke="#c88470" stroke-width="6"/>
+ <path d="M112 236q56-22 89-67l34-49q12-15 26-3 13 12 0 28l-42 73-70 64z" fill="url(#skin)" stroke="#c88470" stroke-width="6"/>
+ <path d="M46 150q55-38 111 4l-9 98q-62 32-115-6z" fill="#fff0d8" stroke="#e4a97e" stroke-width="5"/>
+ <path d="M49 154q-42 42-37 102l-42 28q-18 10-5 26 13 13 30 0l64-35 36-87m56-31q40 40 32 95l37 38q16 14 1 27-15 11-30-4l-57-52-25-82" fill="url(#skin)" stroke="#c88470" stroke-width="6"/>
+ <path d="M65 125q-4-60 52-67 58 0 64 61l-15 53-86 0z" fill="#533c35"/>
+ <ellipse cx="119" cy="115" rx="58" ry="65" fill="url(#skin)"/>
+ <path d="M62 104q-5-63 56-69 56 2 68 52-44-17-66-37-20 31-58 54z" fill="#3d302e"/>
+ <path d="M90 115l14 0m38 0 14 0" stroke="#49353a" stroke-width="7" stroke-linecap="round"/><path d="M110 145q13 12 27 0" stroke="#a64d58" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M84 255l-32 52m91-54 29 52" stroke="url(#skin)" stroke-width="25" stroke-linecap="round"/>
+</g>
+</svg>

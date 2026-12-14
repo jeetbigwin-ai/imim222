@@ -1,0 +1,35 @@
+name: Propose deterministic npm lockfile
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    environment: dependency-lock
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate workspace package lock
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Create reviewed lockfile pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ -z "$(git status --short -- package-lock.json)" ]; then echo 'No lockfile changes'; exit 0; fi
+          BRANCH="dependency-lock-${GITHUB_RUN_ID}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$BRANCH"
+          git add package-lock.json
+          git commit -m 'Add deterministic npm workspace lockfile'
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title 'Add npm lockfile for reproducible deployments' \
+            --body 'Review the generated package-lock.json. After merging, deploy-worker uses npm ci.'

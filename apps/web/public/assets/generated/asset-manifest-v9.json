@@ -1,0 +1,51 @@
+{
+  "release": "CHANAD V9.1 visual assets",
+  "format": "WebP + SVG",
+  "art_direction": "cinematic fantasy casino art, premium gold metal, deep jewel tones, distinct themes",
+  "game_covers": [
+    "games/guardian-lion.webp",
+    "games/neon-dragon.webp",
+    "games/phoenix-blossom.webp",
+    "games/ocean-treasure.webp",
+    "games/moon-princess.webp",
+    "games/jungle-tiger.webp",
+    "games/royal-vault.webp",
+    "games/cosmic-orbit.webp",
+    "games/fortune-koi.webp",
+    "games/golden-bull.webp"
+  ],
+  "vip_badges": [
+    "../../vip/vip-00.svg",
+    "../../vip/vip-01.svg",
+    "../../vip/vip-02.svg",
+    "../../vip/vip-03.svg",
+    "../../vip/vip-04.svg",
+    "../../vip/vip-05.svg"
+  ],
+  "avatars": [
+    "../../avatars/avatar-01.svg",
+    "../../avatars/avatar-02.svg",
+    "../../avatars/avatar-03.svg",
+    "../../avatars/avatar-04.svg",
+    "../../avatars/avatar-05.svg",
+    "../../avatars/avatar-06.svg",
+    "../../avatars/avatar-07.svg",
+    "../../avatars/avatar-08.svg"
+  ],
+  "symbols": [
+    "../../symbols/crown.svg",
+    "../../symbols/gem.svg",
+    "../../symbols/wild.svg",
+    "../../symbols/scatter.svg",
+    "../../symbols/bell.svg",
+    "../../symbols/coin.svg",
+    "../../symbols/phoenix.svg",
+    "../../symbols/bull.svg",
+    "../../symbols/koi.svg",
+    "../../symbols/dragon.svg",
+    "../../symbols/moon.svg",
+    "../../symbols/tiger.svg"
+  ],
+  "banner": "../banners/banner-vip.svg",
+  "note": "Original CHANAD promotional artwork; not official provider game artwork and does not imply games are published or playable."
+}

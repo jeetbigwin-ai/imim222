@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "protocol": "bwin999-game-v1",
+  "gameCode": "EXAMPLE_SLOT",
+  "version": "1.0.0",
+  "categoryCode": "slots",
+  "providerCode": "AURORA",
+  "multiplier": 2500,
+  "selfOwned": false,
+  "entrypoint": "index.html",
+  "loader": "DOWIN GAMING",
+  "name": {
+    "th": "ตัวอย่างสล็อต",
+    "en": "Example Slot"
+  },
+  "cover": "assets/cover.svg",
+  "math": "math.json",
+  "capabilities": [
+    "balance",
+    "round",
+    "history",
+    "close"
+  ],
+  "templateOnly": true
+}
